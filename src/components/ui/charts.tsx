@@ -23,12 +23,12 @@ function PickArea({ count, picked, onPick, label, tip, height = 200, children }:
   );
 }
 
-export function Legend({ main, other }: { main: string; other: string }) {
+export function Legend({ main, other, third }: { main: string; other: string; third?: string }) {
   const c = useColors();
   const { palette } = useCalcTheme();
   return (
     <View style={s.legend}>
-      {[[main, palette.main], [other, palette.other]].map(([text, color]) => (
+      {[[main, palette.main], [other, palette.other], ...(third ? [[third, palette.third]] : [])].map(([text, color]) => (
         <View key={text} style={s.key}>
           <View style={[s.dot, { backgroundColor: color }]} />
           <Text style={[s.small, { color: c.muted }]}>{text}</Text>
@@ -55,14 +55,15 @@ function Frame({ from, to, tip, children }: { from: string; to: string; tip: str
 const W = 600, H = 240;
 type ChartProps = Omit<PickProps, "count"> & { from: string; to: string };
 
-/** Two filled lines over time. The first point is the start; picks count from the one after it. */
-export function AreaChart({ points, from, to, picked, ...pick }: ChartProps & { points: { main: number; other: number }[] }) {
+/** Two filled lines over time. The first point is the start; picks count from the one after it. Points are evenly spaced unless each says when it is with `at`. */
+export function AreaChart({ points, from, to, picked, ...pick }: ChartProps & { points: { main: number; other: number; at?: number }[] }) {
   const c = useColors();
   const { palette } = useCalcTheme();
   const id = "a" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const last = Math.max(1, points.length - 1);
   const top = Math.max(1, ...points.map((p) => Math.max(p.main, p.other)));
-  const x = (i: number) => (i / last) * W;
+  const end = points[points.length - 1]?.at;
+  const x = (i: number) => (end ? (points[i].at ?? 0) / end : i / last) * W;
   const y = (v: number) => H - (v / top) * (H - 8);
   const line = (k: "main" | "other") => points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p[k]).toFixed(1)}`).join(" ");
   const area = (k: "main" | "other") => `${line(k)} L${W} ${H} L0 ${H} Z`;
@@ -89,8 +90,8 @@ export function AreaChart({ points, from, to, picked, ...pick }: ChartProps & { 
   );
 }
 
-/** Stacked bars. `main` sits at the bottom; heights are % of the chart. */
-export function BarChart({ bars, from, to, picked, ...pick }: ChartProps & { bars: { key: string; main: number; other: number }[] }) {
+/** Stacked bars. `main` sits at the bottom, then `other`, then `third`; heights are % of the chart. */
+export function BarChart({ bars, from, to, picked, ...pick }: ChartProps & { bars: { key: string; main: number; other: number; third?: number }[] }) {
   const { palette } = useCalcTheme();
   return (
     <Frame from={from} to={to} tip={pick.tip}>
@@ -98,7 +99,8 @@ export function BarChart({ bars, from, to, picked, ...pick }: ChartProps & { bar
         <View style={s.bars}>
           {bars.map((b, i) => (
             <View key={b.key} style={[s.bar, bars.length > 30 && s.thin, picked !== null && picked !== i && s.faded]}>
-              <View style={{ height: `${b.other}%`, backgroundColor: palette.other, borderTopLeftRadius: 3, borderTopRightRadius: 3 }} />
+              {b.third !== undefined && <View style={[s.cap, { height: `${b.third}%`, backgroundColor: palette.third }]} />}
+              <View style={[b.third === undefined && s.cap, { height: `${b.other}%`, backgroundColor: palette.other }]} />
               <View style={{ height: `${b.main}%`, backgroundColor: palette.main }} />
             </View>
           ))}
@@ -108,12 +110,35 @@ export function BarChart({ bars, from, to, picked, ...pick }: ChartProps & { bar
   );
 }
 
-/** How a total divides in two. */
-export function SplitBar({ pct, label }: { pct: number; label: string }) {
+/** How a total divides, in two or three parts. `pct` and `otherPct` are % of the bar; the last part fills the rest. */
+export function SplitBar({ pct, otherPct, label }: { pct: number; otherPct?: number; label: string }) {
   const { palette } = useCalcTheme();
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={label} style={[s.split, { backgroundColor: palette.other }]}>
+    <View accessible accessibilityRole="image" accessibilityLabel={label} style={[s.split, { backgroundColor: otherPct === undefined ? palette.other : palette.third }]}>
       <View style={{ width: `${Math.max(0, Math.min(100, pct))}%`, backgroundColor: palette.main }} />
+      {otherPct !== undefined && <View style={{ width: `${Math.max(0, Math.min(100, otherPct))}%`, backgroundColor: palette.other }} />}
+    </View>
+  );
+}
+
+/** Amounts side by side as bars, with yours picked out. */
+export function Compare({ items }: { items: { label: string; value: number; text: string; mine?: boolean }[] }) {
+  const c = useColors();
+  const { palette } = useCalcTheme();
+  const top = Math.max(1, ...items.map((x) => x.value));
+  return (
+    <View style={s.compare}>
+      {items.map((x) => (
+        <View key={x.label} accessible style={s.compareRow}>
+          <View style={s.axis}>
+            <Text style={[s.compareText, { color: c.text }, x.mine && s.mine]}>{x.label}</Text>
+            <Text style={[s.compareText, s.mine, { color: c.text }]}>{x.text}</Text>
+          </View>
+          <View style={[s.track, { backgroundColor: c.rule }]}>
+            <View style={[s.fill, { width: `${(x.value / top) * 100}%`, backgroundColor: x.mine ? palette.main : palette.other }]} />
+          </View>
+        </View>
+      ))}
     </View>
   );
 }
@@ -131,5 +156,12 @@ const s = StyleSheet.create({
   bar: { flex: 1, height: "100%", justifyContent: "flex-end", marginHorizontal: 1.5 },
   thin: { marginHorizontal: 0.75 },
   faded: { opacity: 0.45 },
+  cap: { borderTopLeftRadius: 3, borderTopRightRadius: 3 },
+  compare: { gap: 14 },
+  compareRow: { gap: 6 },
+  compareText: { fontSize: 15, flexShrink: 1 },
+  mine: { fontWeight: "700" },
+  track: { height: 12, borderRadius: 6, overflow: "hidden" },
+  fill: { height: "100%", borderRadius: 6 },
   split: { height: 14, borderRadius: 7, overflow: "hidden", flexDirection: "row" },
 });

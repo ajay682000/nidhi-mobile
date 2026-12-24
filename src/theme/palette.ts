@@ -11,6 +11,8 @@ export type Palette = {
   /** Chart and split colours: `main` for the first series, `other` for the second. */
   main: string;
   other: string;
+  /** For charts that divide three ways. */
+  third?: string;
 };
 export type Fonts = { heading?: string; figures?: string };
 

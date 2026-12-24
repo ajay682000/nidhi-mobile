@@ -27,6 +27,8 @@ export function NumberInput({ label, value, onChange, min = 0, max, whole, money
   // What is being typed, and the value it belongs to. If the value changes some other way, the draft is dropped.
   const [draft, setDraft] = useState<{ text: string; base: number } | null>(null);
   const live = draft && draft.base === value ? draft : null;
+  // Number pads have no minus key, so fields that go below zero need a fuller keyboard.
+  const signed = min < 0;
   const read = (text: string) => fit(parseNumber(text, money), { min, max, whole });
 
   return (
@@ -34,7 +36,8 @@ export function NumberInput({ label, value, onChange, min = 0, max, whole, money
       {money && <Text style={[s.affix, { color: c.muted }]}>₹</Text>}
       <TextInput accessibilityLabel={label} style={[s.input, { color: c.text }, fonts.figures ? { fontFamily: fonts.figures } : s.semi]}
         value={live ? live.text : money && !focused ? showMoney(value) : String(value)}
-        keyboardType={whole ? "number-pad" : "decimal-pad"} inputMode={whole ? "numeric" : "decimal"} returnKeyType="done" selectTextOnFocus
+        keyboardType={signed ? (Platform.OS === "ios" ? "numbers-and-punctuation" : "numeric") : whole ? "number-pad" : "decimal-pad"}
+        inputMode={signed ? undefined : whole ? "numeric" : "decimal"} returnKeyType="done" selectTextOnFocus
         onFocus={() => setFocused(true)}
         onChangeText={(text) => {
           if (onDone) { setDraft({ text, base: value }); return; }
