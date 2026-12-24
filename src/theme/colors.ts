@@ -4,8 +4,10 @@ import { useColorScheme } from "react-native";
 const light = {
   dark: false,
   background: "#f4f6f6",
+  sheet: "#ffffff",
   text: "#0f1c1d",
   muted: "#526163",
+  bad: "#b3261e",
   card: "rgba(255,255,255,0.72)",
   field: "rgba(255,255,255,0.88)",
   rule: "rgba(15,28,29,0.09)",
@@ -15,8 +17,10 @@ const light = {
 const dark: Colors = {
   dark: true,
   background: "#06090b",
+  sheet: "#151c1f",
   text: "#eef3f3",
   muted: "#a3b1b3",
+  bad: "#ff8a80",
   card: "rgba(255,255,255,0.06)",
   field: "rgba(0,0,0,0.28)",
   rule: "rgba(255,255,255,0.1)",
