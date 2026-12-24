@@ -1,5 +1,5 @@
 import Slider from "@react-native-community/slider";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useColors } from "@/theme/colors";
@@ -76,7 +76,7 @@ export function SliderNumber({ unit, numberLabel, numberMin, numberMax, whole, o
   );
 }
 
-type Option<T> = { value: T; label: string; sub?: string };
+type Option<T> = { value: T; label: string; sub?: string; group?: string };
 
 export function Chips<T extends string | number>({ options, value, onChange }: { options: Option<T>[]; value: T; onChange: (v: T) => void }) {
   const c = useColors();
@@ -117,7 +117,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
   );
 }
 
-/** A field that opens a sheet with a list to choose from. */
+/** A field that opens a sheet with a list to choose from. Options that share a `group` sit under its heading. */
 export function Select<T extends string | number>({ label, options, value, onChange }: { label: string; options: Option<T>[]; value: T; onChange: (v: T) => void }) {
   const c = useColors();
   const { palette } = useCalcTheme();
@@ -128,7 +128,7 @@ export function Select<T extends string | number>({ label, options, value, onCha
     <>
       <Pressable accessibilityRole="button" accessibilityLabel={`${label}: ${chosen}`} onPress={() => setOpen(true)}
         style={[s.box, s.grow, { backgroundColor: c.field, borderColor: c.rule }]}>
-        <Text style={[s.input, s.semi, s.selectText, { color: c.text }]} numberOfLines={1}>{chosen}</Text>
+        <Text style={[s.input, s.semi, s.selectText, { color: c.text }]} numberOfLines={2}>{chosen}</Text>
         <Text style={{ color: c.muted }}>▾</Text>
       </Pressable>
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
@@ -136,12 +136,15 @@ export function Select<T extends string | number>({ label, options, value, onCha
         <View accessibilityViewIsModal style={[s.sheet, { backgroundColor: c.sheet, paddingBottom: inset.bottom + 8 }]}>
           <Text accessibilityRole="header" style={[s.sheetTitle, { color: c.text }]}>{label}</Text>
           <ScrollView>
-            {options.map((o) => (
-              <Pressable key={o.value} accessibilityRole="radio" accessibilityState={{ checked: o.value === value }} style={s.option}
+            {options.map((o, i) => (
+              <Fragment key={o.value}>
+              {o.group && o.group !== options[i - 1]?.group && <Text accessibilityRole="header" style={[s.group, { color: c.muted }]}>{o.group}</Text>}
+              <Pressable accessibilityRole="radio" accessibilityState={{ checked: o.value === value }} style={s.option}
                 onPress={() => { onChange(o.value); setOpen(false); }}>
                 <Text style={[s.optionText, { color: o.value === value ? palette.accent : c.text }, o.value === value && s.semi]}>{o.label}</Text>
                 {o.value === value && <Text style={{ color: palette.accent, fontSize: 18 }}>✓</Text>}
               </Pressable>
+              </Fragment>
             ))}
           </ScrollView>
         </View>
@@ -182,7 +185,7 @@ export const s = StyleSheet.create({
   box: { flexDirection: "row", alignItems: "center", minHeight: 50, borderRadius: 14, borderCurve: "continuous", borderWidth: 1.5, paddingHorizontal: 14, gap: 6 },
   affix: { fontSize: 17 },
   input: { flex: 1, minWidth: 0, fontSize: 18, paddingVertical: 10, outlineWidth: 0 },
-  selectText: { fontSize: 17 },
+  selectText: { fontSize: 17, paddingVertical: 10 },
   fill: { flex: 1 },
   sliderRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   slider: { width: "100%", height: 40 },
@@ -196,8 +199,9 @@ export const s = StyleSheet.create({
   scrim: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)" },
   sheet: { maxHeight: "65%", paddingTop: 18, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
   sheetTitle: { fontSize: 18, fontWeight: "700", paddingHorizontal: 20, paddingBottom: 8 },
+  group: { fontSize: 14, fontWeight: "700", paddingHorizontal: 20, paddingTop: 16, paddingBottom: 4 },
   option: { minHeight: 48, flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20 },
-  optionText: { fontSize: 17 },
+  optionText: { fontSize: 17, flexShrink: 1, paddingVertical: 8 },
   toggle: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 44, gap: 12 },
   toggleText: { flex: 1, fontSize: 16 },
   dim: { opacity: 0.45 },

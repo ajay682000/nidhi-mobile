@@ -2,7 +2,7 @@
 
 The Android and iOS app for [Nidhi](https://github.com/ajay682000/nidhi), money calculators for India. Built with React Native and Expo, in the web app's Modern theme.
 
-**Status:** the savings calculators (PPF, FD, RD, Sukanya Samriddhi, Post Office MIS, NSC), the investing ones (SIP, PF, NPS, CAGR) the planning ones (Budget & savings, Inflation, Simple & compound interest, Rent vs buy) and GST are finished. The other 8 calculators have their maths and saved inputs in place, and show a placeholder until their screens are built.
+**Status:** the savings calculators (PPF, FD, RD, Sukanya Samriddhi, Post Office MIS, NSC), the investing ones (SIP, PF, NPS, CAGR) the planning ones (Budget & savings, Inflation, Simple & compound interest, Rent vs buy) the loans and tax ones (Loan EMI, Income tax, HRA, TDS, GST) are finished. The other 4 calculators have their maths and saved inputs in place, and show a placeholder until their screens are built.
 
 ## Run it
 
