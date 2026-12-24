@@ -2,7 +2,7 @@
 
 The Android and iOS app for [Nidhi](https://github.com/ajay682000/nidhi), money calculators for India. Built with React Native and Expo, in the web app's Modern theme.
 
-**Status:** the savings calculators (PPF, FD, RD, Sukanya Samriddhi, Post Office MIS, NSC), the investing ones (SIP, PF, NPS, CAGR) the planning ones (Budget & savings, Inflation, Simple & compound interest, Rent vs buy) the loans and tax ones (Loan EMI, Income tax, HRA, TDS, GST) are finished. The other 4 calculators have their maths and saved inputs in place, and show a placeholder until their screens are built.
+**Status:** all 23 calculators from the website have their screens. The app isn't in the stores yet.
 
 ## Run it
 
@@ -36,7 +36,7 @@ npm run check      # sync check, tests, type-check and lint
 ```
 src/
   app/                 screens (Expo Router)
-    [calculator].tsx   stands in for calculators without a screen yet
+    [calculator].tsx   stands in for a calculator the website adds before it has a screen here
     <name>-calculator.tsx  one screen per finished calculator
   components/
     ui/                shared inputs, charts, table and screen frame
