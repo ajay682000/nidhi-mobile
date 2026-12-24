@@ -54,6 +54,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "940d67dd-9bc2-4445-98de-fe0c31955bbe"
+      }
+    },
+    "owner": "ajay_682000"
   }
 }
