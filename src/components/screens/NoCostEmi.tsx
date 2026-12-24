@@ -15,7 +15,7 @@ export default function NoCostEmi() {
       <Card>
         <Field label="Product price" value={short(s.price)}>
           <NumberInput money label="Product price in rupees" max={1e8} value={s.price} onChange={(price) => set({ price })} />
-          <SliderInput label="Product price" min={1000} max={300000} step={500} value={s.price} onChange={(price) => set({ price })} />
+          <SliderInput say={inr(s.price)} label="Product price" min={1000} max={300000} step={500} value={s.price} onChange={(price) => set({ price })} />
         </Field>
         <Field label="Tenure">
           <NumberInput whole label="Tenure in months" unit="months" min={1} max={60} value={s.months} onChange={(months) => set({ months })} />
@@ -55,6 +55,7 @@ export default function NoCostEmi() {
           { label: `GST on interest (${s.gst}%)`, value: `+ ${inr(res.gstTotal)}`, tone: "bad" },
           { label: "Processing fee incl. GST", value: `+ ${inr(res.feeTotal)}`, tone: "bad" },
           { label: "Total you pay", value: inr(res.totalPaid), strong: true },
+          { label: "Hidden cost, over the price", value: inr(res.extra), tone: res.extra > 0 ? "bad" : undefined },
         ]} />
       </Card>
       <Card>

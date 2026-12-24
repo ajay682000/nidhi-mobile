@@ -1,7 +1,7 @@
 // Records the website's answers in tests/golden.json. Run after `npm run sync`.
 import fs from "node:fs";
 import path from "node:path";
-import { runAll } from "../tests/cases";
+import { runAll } from "../tests/run-all";
 
 async function main() {
   const web = path.resolve(process.env.NIDHI_WEB ?? path.join(__dirname, "../../nidhi"));

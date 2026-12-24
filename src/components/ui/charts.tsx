@@ -4,6 +4,7 @@ import Svg, { Defs, Line, LinearGradient, Path, Stop } from "react-native-svg";
 import { useColors } from "@/theme/colors";
 import { useCalcTheme } from "@/theme/palette";
 import { Hint } from "./layout";
+import { spoken } from "./spoken";
 
 type PickProps = { count: number; picked: number | null; onPick: (i: number) => void; label: string; tip: string; height?: number };
 
@@ -14,7 +15,7 @@ function PickArea({ count, picked, onPick, label, tip, height = 200, children }:
   const touch = (e: GestureResponderEvent) => { if (width) pick(Math.floor((e.nativeEvent.locationX / width) * count)); };
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={[s.area, { height }]}
-      accessible accessibilityRole="adjustable" accessibilityLabel={label} accessibilityValue={{ text: tip }}
+      accessible accessibilityRole="adjustable" accessibilityLabel={spoken(label)} accessibilityValue={{ text: spoken(tip) }}
       accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
       onAccessibilityAction={(e) => pick(picked === null ? 0 : picked + (e.nativeEvent.actionName === "increment" ? 1 : -1))}
       onStartShouldSetResponder={() => true} onResponderGrant={touch} onResponderMove={touch}>
@@ -31,7 +32,7 @@ export function Legend({ main, other, third }: { main: string; other: string; th
       {[[main, palette.main], [other, palette.other], ...(third ? [[third, palette.third]] : [])].map(([text, color]) => (
         <View key={text} style={s.key}>
           <View style={[s.dot, { backgroundColor: color }]} />
-          <Text style={[s.small, { color: c.muted }]}>{text}</Text>
+          <Text style={[s.small, s.shrink, { color: c.muted }]}>{text}</Text>
         </View>
       ))}
     </View>
@@ -114,7 +115,7 @@ export function BarChart({ bars, from, to, picked, ...pick }: ChartProps & { bar
 export function SplitBar({ pct, otherPct, label }: { pct: number; otherPct?: number; label: string }) {
   const { palette } = useCalcTheme();
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={label} style={[s.split, { backgroundColor: otherPct === undefined ? palette.other : palette.third }]}>
+    <View accessible accessibilityRole="image" accessibilityLabel={spoken(label)} style={[s.split, { backgroundColor: otherPct === undefined ? palette.other : palette.third }]}>
       <View style={{ width: `${Math.max(0, Math.min(100, pct))}%`, backgroundColor: palette.main }} />
       {otherPct !== undefined && <View style={{ width: `${Math.max(0, Math.min(100, otherPct))}%`, backgroundColor: palette.other }} />}
     </View>
@@ -129,8 +130,8 @@ export function Compare({ items }: { items: { label: string; value: number; text
   return (
     <View style={s.compare}>
       {items.map((x) => (
-        <View key={x.label} accessible style={s.compareRow}>
-          <View style={s.axis}>
+        <View key={x.label} accessible accessibilityLabel={spoken([x.label, x.text, x.note].filter(Boolean).join(", "))} style={s.compareRow}>
+          <View style={s.compareHead}>
             <Text style={[s.compareText, { color: c.text }, x.mine && s.mine]}>{x.label}</Text>
             <Text style={[s.compareText, s.mine, { color: c.text }]}>{x.text}</Text>
           </View>
@@ -152,7 +153,8 @@ const s = StyleSheet.create({
   axis: { flexDirection: "row", justifyContent: "space-between" },
   small: { fontSize: 14 },
   legend: { flexDirection: "row", flexWrap: "wrap", columnGap: 18, rowGap: 6 },
-  key: { flexDirection: "row", alignItems: "center", gap: 7 },
+  key: { flexDirection: "row", alignItems: "center", gap: 7, maxWidth: "100%" },
+  shrink: { flexShrink: 1 },
   dot: { width: 11, height: 11, borderRadius: 4 },
   bars: { flex: 1, flexDirection: "row", alignItems: "flex-end" },
   bar: { flex: 1, height: "100%", justifyContent: "flex-end", marginHorizontal: 1.5 },
@@ -161,10 +163,11 @@ const s = StyleSheet.create({
   cap: { borderTopLeftRadius: 3, borderTopRightRadius: 3 },
   compare: { gap: 14 },
   compareRow: { gap: 6 },
+  compareHead: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", columnGap: 12 },
   compareText: { fontSize: 15, flexShrink: 1 },
   mine: { fontWeight: "700" },
   track: { height: 12, borderRadius: 6, overflow: "hidden" },
   fill: { height: "100%", borderRadius: 6 },
   mark: { position: "absolute", top: 0, bottom: 0, width: 3 },
-  split: { height: 14, borderRadius: 7, overflow: "hidden", flexDirection: "row" },
+  split: { height: 14, gap: 2, borderRadius: 7, overflow: "hidden", flexDirection: "row" },
 });

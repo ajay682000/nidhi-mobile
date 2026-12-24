@@ -1,16 +1,8 @@
 // Runs every calculator over many inputs and returns plain, comparable results.
-// scripts/golden.ts runs this on the web repo's code to record the expected answers;
+// scripts/golden.ts runs this (through run-all.ts) on the web repo's code to record the expected answers;
 // tests/parity.test.ts runs it on this app's copies and compares.
 
-import path from "node:path";
-import { pathToFileURL } from "node:url";
-
 type Obj = Record<string, any>;
-
-const load = async (root: string, name: string): Promise<Obj> => {
-  const m = await import(pathToFileURL(path.join(root, "src/lib", `${name}.ts`)).href);
-  return { ...(m.default ?? {}), ...m };
-};
 
 /** Dates as local days, odd numbers as text, and long tables as their length, ends and middle. */
 export function plain(v: unknown): unknown {
@@ -36,12 +28,11 @@ function variants(defaults: Obj, options: Record<string, unknown[]> = {}): Obj[]
   return out;
 }
 
-export async function runAll(root: string) {
-  const names = ["ppf", "fd", "rd", "ssy", "mis", "nsc", "sip", "pf", "nps", "cagr", "budget", "inflation",
-    "interest", "rentbuy", "emi", "tax", "hra", "gst", "tds", "inhand", "salary", "notice", "gratuity"];
-  const L: Record<string, Obj> = {};
-  await Promise.all(names.map(async (n) => { L[n] = await load(root, n); }));
+/** The files in src/lib that the cases need. */
+export const NAMES = ["ppf", "fd", "rd", "ssy", "mis", "nsc", "sip", "pf", "nps", "cagr", "budget", "inflation",
+  "interest", "rentbuy", "emi", "tax", "hra", "gst", "tds", "inhand", "salary", "notice", "gratuity"];
 
+export function runCases(L: Record<string, Obj>) {
   const start = new Date(2026, 0, 31); // a month end, to exercise the date maths
   const out: Record<string, { input: unknown; result: unknown }[]> = {};
   const add = (name: string, inputs: Obj[], calc: (s: any) => unknown) => {

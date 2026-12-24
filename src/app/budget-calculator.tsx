@@ -12,6 +12,7 @@ import { EMERGENCY_MONTHS, NEEDS, RULES, WANTS, type BudgetInputs, type ItemKey,
 import { inr, short } from "@/lib/ppf";
 import { useColors } from "@/theme/colors";
 import { CalcContext, type Palette } from "@/theme/palette";
+import { useTextScale } from "@/theme/text";
 
 const palettes: { light: Palette; dark: Palette } = {
   light: { hero: { bg: "#3b3054", ink: "#f6f3ff" }, panel: { bg: "#3b3054", ink: "#a7f3d0" }, accent: "#5b4694", onAccent: "#ffffff", main: "#5b4694", other: "#f0a04b", third: "#10b981" },
@@ -26,6 +27,7 @@ export default function BudgetScreen() {
   const [loaded] = useFonts({ Gabarito_700Bold });
   const c = useColors();
   const { s, set: put, reset, dirty, res, over, head, emergencyText, goalText, coveredText } = useBudget();
+  const { stacked } = useTextScale();
   const [picked, setPicked] = useState<number | null>(null);
   const set = (patch: Partial<BudgetInputs>) => { put(patch); setPicked(null); };
   const fonts = loaded ? { heading: "Gabarito_700Bold", figures: "Gabarito_700Bold" } : {};
@@ -38,7 +40,7 @@ export default function BudgetScreen() {
   const items = (list: readonly { k: ItemKey; label: string }[]) => (
     <View style={st.items}>
       {list.map((x) => (
-        <View key={x.k} style={st.item}>
+        <View key={x.k} style={[st.item, stacked && st.itemWide]}>
           <Text style={[st.itemText, { color: c.text }]}>{x.label}</Text>
           <View style={st.itemBox}><NumberInput money label={`${x.label}, rupees a month`} value={s[x.k]} onChange={(v) => set({ [x.k]: v })} /></View>
         </View>
@@ -131,6 +133,7 @@ export default function BudgetScreen() {
 const st = StyleSheet.create({
   items: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   item: { flexGrow: 1, flexBasis: "44%", minWidth: 130, justifyContent: "flex-end", gap: 6 },
+  itemWide: { flexBasis: "100%" },
   itemBox: { flexDirection: "row" },
   itemText: { fontSize: 14, lineHeight: 19 },
 });

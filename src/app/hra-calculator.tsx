@@ -10,7 +10,7 @@ import { inr } from "@/lib/ppf";
 import type { Palette } from "@/theme/palette";
 
 const palettes: { light: Palette; dark: Palette } = {
-  light: { hero: { bg: "#b4532a", ink: "#fff6ef" }, panel: { bg: "#43604b", ink: "#f4faf4" }, accent: "#b4532a", onAccent: "#ffffff", main: "#5f7f67", other: "#d8b9a2" },
+  light: { hero: { bg: "#9f4622", ink: "#fff6ef" }, panel: { bg: "#43604b", ink: "#f4faf4" }, accent: "#b4532a", onAccent: "#ffffff", main: "#5f7f67", other: "#d8b9a2" },
   dark: { hero: { bg: "#5c2a14", ink: "#fff6ef" }, panel: { bg: "#2a3d32", ink: "#e4f2e7" }, accent: "#e0804f", onAccent: "#1f0f07", main: "#8fb399", other: "#7a5f50" },
 };
 

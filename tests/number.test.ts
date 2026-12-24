@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fit, onStep, parseNumber, showMoney, thin } from "@/components/ui/number";
+import { spoken } from "@/components/ui/spoken";
 
 test("typed text becomes the right number", () => {
   assert.equal(parseNumber("1,50,000", true), 150000);
@@ -30,4 +31,12 @@ test("long lists are thinned, keeping both ends", () => {
   assert.ok(long.indexes.length <= 101);
   assert.equal(long.indexes[0], 0);
   assert.equal(long.indexes[long.indexes.length - 1], 9163);
+});
+test("amounts are read aloud in full", () => {
+  assert.equal(spoken("₹1.50 L"), "₹1.50 lakh");
+  assert.equal(spoken("₹2.00 Cr · 72%"), "₹2.00 crore, 72%");
+  assert.equal(spoken("− ₹2,703"), "minus ₹2,703");
+  assert.equal(spoken("₹3,70,585/mo"), "₹3,70,585 a month");
+  assert.equal(spoken("₹1.50 L/yr"), "₹1.50 lakh a year");
+  assert.equal(spoken("Loan left"), "Loan left");
 });

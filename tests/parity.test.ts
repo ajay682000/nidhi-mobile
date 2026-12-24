@@ -9,7 +9,7 @@ import { calcNsc, NSC_DEFAULTS } from "@/lib/nsc";
 import { calcSimple, DEFAULTS, inr } from "@/lib/ppf";
 import { calcTax, TAX_DEFAULTS } from "@/lib/tax";
 import { TOOLS } from "@/lib/tools";
-import { runAll } from "./cases";
+import { runAll } from "./run-all";
 
 const root = path.join(__dirname, "..");
 const golden = JSON.parse(fs.readFileSync(path.join(__dirname, "golden.json"), "utf8"));

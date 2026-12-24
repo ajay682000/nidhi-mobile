@@ -8,6 +8,7 @@ import { CATS, TOOLS, type Cat } from "@/lib/tools";
 import { HOME_ACCENT } from "@/theme/accent";
 import Aurora from "@/theme/Aurora";
 import { useColors } from "@/theme/colors";
+import { BIG_MAX } from "@/theme/text";
 
 const TABS: { id: Cat | "all"; label: string }[] = [{ id: "all", label: "All" }, ...CATS];
 
@@ -38,7 +39,7 @@ export default function Home() {
               <LogoMark size={30} color={c.brand} knock={c.onBrand} />
               <Text style={[s.brandName, { color: c.text }]}>Nidhi</Text>
             </View>
-            <Text style={[s.h1, { color: c.text }]} accessibilityRole="header">Know your numbers before you sign.</Text>
+            <Text maxFontSizeMultiplier={BIG_MAX} style={[s.h1, { color: c.text }]} accessibilityRole="header">Know your numbers before you sign.</Text>
             <Text style={[s.lede, { color: c.muted }]}>
               {TOOLS.length} calculators for deposits, loans, investments, tax and your salary. Nothing you type leaves your phone.
             </Text>

@@ -2,6 +2,8 @@ import { useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useColors } from "@/theme/colors";
 import { useCalcTheme } from "@/theme/palette";
+import { BIG_MAX, useTextScale } from "@/theme/text";
+import { spoken } from "./spoken";
 
 export function Card({ children }: { children: ReactNode }) {
   const c = useColors();
@@ -11,7 +13,7 @@ export function Card({ children }: { children: ReactNode }) {
 export function Heading({ children }: { children: ReactNode }) {
   const c = useColors();
   const { fonts } = useCalcTheme();
-  return <Text accessibilityRole="header" style={[s.h2, { color: c.text }, fonts.heading ? { fontFamily: fonts.heading } : s.bold]}>{children}</Text>;
+  return <Text accessibilityRole="header" maxFontSizeMultiplier={BIG_MAX} style={[s.h2, { color: c.text }, fonts.heading ? { fontFamily: fonts.heading } : s.bold]}>{children}</Text>;
 }
 
 /** A labelled input group. */
@@ -21,7 +23,7 @@ export function Field({ label, hint, value, children }: { label: string; hint?: 
     <View style={s.field}>
       <View style={s.labelRow}>
         <Text style={[s.label, { color: c.text }]}>{label}{hint ? <Text style={[s.hint, { color: c.muted }]}>  {hint}</Text> : null}</Text>
-        {value ? <Text style={[s.label, s.value, { color: c.text }]}>{value}</Text> : null}
+        {value ? <Text accessibilityLabel={spoken(value)} style={[s.label, s.value, { color: c.text }]}>{value}</Text> : null}
       </View>
       {children}
     </View>
@@ -40,7 +42,7 @@ export function Result({ label, value, sub, children }: { label: string; value: 
     <View style={[s.panel, { backgroundColor: panel.bg }]}>
       <View accessible accessibilityLiveRegion="polite">
         <Text style={[s.panelText, { color: panel.ink }]}>{label}</Text>
-        <Text style={[s.big, { color: panel.ink }, fonts.figures ? { fontFamily: fonts.figures } : s.bold]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5}>{value}</Text>
+        <Text accessibilityLabel={spoken(value)} maxFontSizeMultiplier={BIG_MAX} style={[s.big, { color: panel.ink }, fonts.figures ? { fontFamily: fonts.figures } : s.bold]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5}>{value}</Text>
         {sub ? <Text style={[s.panelText, { color: panel.ink }]}>{sub}</Text> : null}
       </View>
       {children}
@@ -51,11 +53,12 @@ export function Result({ label, value, sub, children }: { label: string; value: 
 export type Stat = { label: string; value: string; strong?: boolean; tone?: "bad" | "good" };
 
 export function Stats({ items }: { items: Stat[] }) {
+  const { stacked } = useTextScale();
   const c = useColors();
   return (
     <View style={s.stats}>
       {items.map((x) => (
-        <View key={x.label} accessible style={[s.stat, { backgroundColor: c.card, borderColor: c.rule }]}>
+        <View key={x.label} accessible accessibilityLabel={spoken(`${x.label}, ${x.value}`)} style={[s.stat, stacked && s.statWide, { backgroundColor: c.card, borderColor: c.rule }]}>
           <Text style={[s.hint, { color: c.muted }]}>{x.label}</Text>
           <Text style={[s.statValue, { color: c.text }]}>{x.value}</Text>
         </View>
@@ -71,7 +74,7 @@ export function Lines({ items }: { items: Stat[] }) {
   return (
     <View>
       {items.map((x, i) => (
-        <View key={x.label} accessible style={[s.line, i > 0 && { borderTopWidth: 1, borderTopColor: c.rule }]}>
+        <View key={x.label} accessible accessibilityLabel={spoken(`${x.label}, ${x.value}`)} style={[s.line, i > 0 && { borderTopWidth: 1, borderTopColor: c.rule }]}>
           <Text style={[s.lineText, { color: x.strong ? c.text : c.muted }, x.strong && s.bold]}>{x.label}</Text>
           <Text style={[s.lineText, s.lineValue, { color: x.tone ? c[x.tone] : c.text }, x.strong && s.lineStrong, fonts.figures ? { fontFamily: fonts.figures } : s.bold]}>{x.value}</Text>
         </View>
@@ -125,19 +128,20 @@ const s = StyleSheet.create({
   card: { borderRadius: 24, borderCurve: "continuous", borderWidth: 1, padding: 18, gap: 20 },
   h2: { fontSize: 23, lineHeight: 30, letterSpacing: -0.4 },
   field: { gap: 10 },
-  labelRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: 12 },
+  labelRow: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: 12 },
   label: { fontSize: 16, fontWeight: "600", flexShrink: 1 },
-  value: { flexShrink: 0, fontVariant: ["tabular-nums"] },
+  value: { maxWidth: "100%", fontVariant: ["tabular-nums"] },
   hint: { fontSize: 14, lineHeight: 20, fontWeight: "400" },
   panel: { borderRadius: 28, borderCurve: "continuous", padding: 22, gap: 16 },
   panelText: { fontSize: 15, lineHeight: 22, opacity: 0.9 },
   big: { fontSize: 40, lineHeight: 52, letterSpacing: -0.8 },
   stats: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   stat: { flexGrow: 1, flexBasis: "46%", borderRadius: 20, borderCurve: "continuous", borderWidth: 1, padding: 14, gap: 2 },
+  statWide: { flexBasis: "100%" },
   statValue: { fontSize: 19, fontWeight: "700", fontVariant: ["tabular-nums"] },
   line: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", columnGap: 12, paddingVertical: 11 },
   lineText: { fontSize: 16 },
-  lineValue: { marginLeft: "auto" },
+  lineValue: { marginLeft: "auto", maxWidth: "100%" },
   lineStrong: { fontSize: 19 },
   note: { fontSize: 16, lineHeight: 24, marginTop: -4 },
   small: { fontSize: 13, lineHeight: 19 },

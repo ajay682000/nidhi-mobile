@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fmtMonth, monthIso, parseMonth } from "@/lib/emi";
 import { useColors } from "@/theme/colors";
@@ -31,7 +31,7 @@ export default function MonthInput({ label, value, onChange }: Props) {
         <View accessibilityViewIsModal style={[s.sheet, { backgroundColor: c.sheet, paddingBottom: inset.bottom + 16 }]}>
           <Text accessibilityRole="header" style={[s.sheetTitle, { color: c.text }]}>{label}</Text>
           {year !== null && (
-            <>
+            <ScrollView>
               <View style={st.years}>
                 <Pressable accessibilityRole="button" accessibilityLabel="Previous year" style={st.arrow} onPress={() => setYear(year - 1)}><Text style={[st.arrowText, { color: c.text }]}>‹</Text></Pressable>
                 <Text accessibilityLiveRegion="polite" style={[st.year, { color: c.text }]}>{year}</Text>
@@ -49,7 +49,7 @@ export default function MonthInput({ label, value, onChange }: Props) {
                   );
                 })}
               </View>
-            </>
+            </ScrollView>
           )}
         </View>
       </Modal>

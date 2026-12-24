@@ -11,6 +11,7 @@ import { Card, Field, Heading, Hint, Lines, Notes, Notice, Result } from "@/comp
 import { SENIOR_EXTRA } from "@/lib/fd";
 import { fmtDate, inr, iso, short } from "@/lib/ppf";
 import type { Palette } from "@/theme/palette";
+import { useTextScale } from "@/theme/text";
 
 const palettes: { light: Palette; dark: Palette } = {
   light: { hero: { bg: "#7a1f31", ink: "#fff6ee" }, panel: { bg: "#7a1f31", ink: "#fff6ee" }, accent: "#8a2337", onAccent: "#fff6ee", main: "#8a2337", other: "#d6a548" },
@@ -18,6 +19,7 @@ const palettes: { light: Palette; dark: Palette } = {
 };
 
 export default function FdScreen() {
+  const { stacked } = useTextScale();
   const [loaded] = useFonts({ Fraunces_600SemiBold });
   const { s, set, reset, dirty, today, view, res, cum, pPct, tenureMatch } = useFd();
   const tds = view.tdsRows;
@@ -35,16 +37,16 @@ export default function FdScreen() {
           <Toggle label={`Senior citizen (adds ${SENIOR_EXTRA}% at most banks)`} value={s.senior} onChange={(senior) => set({ senior })} />
         </Field>
         <Field label="Tenure">
-          <View style={st.row}>
-            <View style={st.third}><NumberInput whole label="Tenure, years" unit="y" max={20} value={s.y} onChange={(y) => set({ y })} /></View>
-            <View style={st.third}><NumberInput whole label="Tenure, months" unit="m" max={11} value={s.m} onChange={(m) => set({ m })} /></View>
-            <View style={st.third}><NumberInput whole label="Tenure, days" unit="d" max={365} value={s.d} onChange={(d) => set({ d })} /></View>
+          <View style={[st.row, stacked && st.column]}>
+            <View style={stacked ? st.whole : st.third}><NumberInput whole label="Tenure, years" unit="y" max={20} value={s.y} onChange={(y) => set({ y })} /></View>
+            <View style={stacked ? st.whole : st.third}><NumberInput whole label="Tenure, months" unit="m" max={11} value={s.m} onChange={(m) => set({ m })} /></View>
+            <View style={stacked ? st.whole : st.third}><NumberInput whole label="Tenure, days" unit="d" max={365} value={s.d} onChange={(d) => set({ d })} /></View>
           </View>
           <Chips options={TENURES.map((t) => ({ value: t.label, label: t.label }))} value={TENURES.find(tenureMatch)?.label ?? ""}
             onChange={(label) => { const t = TENURES.find((x) => x.label === label); if (t) set({ y: t.y, m: t.m, d: t.d }); }} />
         </Field>
         <Field label="Start date" hint="defaults to today">
-          <View style={st.row}>
+          <View style={[st.row, stacked && st.column]}>
             <DateInput label="Start date" value={s.start || iso(today)} onChange={(start) => set({ start })} />
             <Button label="Today" disabled={!s.start} onPress={() => set({ start: "" })} />
           </View>
@@ -103,4 +105,4 @@ export default function FdScreen() {
   );
 }
 
-const st = StyleSheet.create({ row: { flexDirection: "row", alignItems: "center", gap: 10 }, third: { flex: 1 } });
+const st = StyleSheet.create({ row: { flexDirection: "row", alignItems: "center", gap: 10 }, third: { flex: 1 }, column: { flexDirection: "column", alignItems: "stretch" }, whole: { flexDirection: "row" } });

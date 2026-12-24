@@ -8,6 +8,7 @@ import { inr, short } from "@/lib/ppf";
 import { calcSip } from "@/lib/sip";
 import { useColors } from "@/theme/colors";
 import { CalcContext } from "@/theme/palette";
+import { BIG_MAX } from "@/theme/text";
 
 /** A SIP you can play with, as on the website's home page. */
 export default function LiveSip() {
@@ -33,14 +34,14 @@ export default function LiveSip() {
         </View>
         <View accessible>
           <Text style={[s.text, { color: c.text }]}>In {years} {years === 1 ? "year" : "years"}, {short(amt)} a month becomes</Text>
-          <Text style={[s.big, { color: c.text }]} numberOfLines={1} adjustsFontSizeToFit>{inr(res.value)}</Text>
+          <Text maxFontSizeMultiplier={BIG_MAX} style={[s.big, { color: c.text }]} numberOfLines={1} adjustsFontSizeToFit>{inr(res.value)}</Text>
           <Text style={[s.text, { color: c.muted }]}>You put in {inr(res.invested)}. The market adds the rest.</Text>
         </View>
         <Legend main="Value" other="Your money" />
         <AreaChart height={110} label="Value and money put in over time" from="Start" to={`Year ${years}`} picked={picked} onPick={setPicked}
           points={[{ main: 0, other: 0 }, ...res.rows.map((r) => ({ main: r.value, other: r.invested }))]}
           tip={row ? `Year ${row.year}: put in ${inr(row.invested)}, worth ${inr(row.value)}` : `Growth is ${res.value ? ((res.gains / res.value) * 100).toFixed(0) : 0}% of the total.`} />
-        <Field label="Monthly" value={inr(amt)}><SliderInput label="Monthly amount" min={500} max={100000} step={500} value={amt} onChange={(v) => { setAmt(v); setPicked(null); }} /></Field>
+        <Field label="Monthly" value={inr(amt)}><SliderInput say={inr(amt)} label="Monthly amount" min={500} max={100000} step={500} value={amt} onChange={(v) => { setAmt(v); setPicked(null); }} /></Field>
         <Field label="Years" value={String(years)}><SliderInput label="Years" min={1} max={40} step={1} value={years} onChange={(v) => { setYears(v); setPicked(null); }} /></Field>
       </Card>
     </CalcContext.Provider>

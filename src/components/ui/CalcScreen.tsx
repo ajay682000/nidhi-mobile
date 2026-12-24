@@ -7,6 +7,7 @@ import { TOOLS } from "@/lib/tools";
 import Aurora from "@/theme/Aurora";
 import { useColors } from "@/theme/colors";
 import { CalcContext, type Fonts, type Palette } from "@/theme/palette";
+import { TITLE_MAX } from "@/theme/text";
 
 const IOS = Platform.OS === "ios";
 
@@ -32,7 +33,7 @@ export default function CalcScreen({ href, title, intro, palettes, fonts = {}, c
             <Text style={[s.backText, { color: c.text }]}>← Nidhi</Text>
           </Pressable>
           <View style={[s.hero, palette.hero ? { backgroundColor: palette.hero.bg, borderColor: "transparent" } : { backgroundColor: c.card, borderColor: c.rule }]}>
-            <Text accessibilityRole="header" style={[s.h1, { color: ink }, fonts.heading ? { fontFamily: fonts.heading } : s.bold]}>{title}</Text>
+            <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX} style={[s.h1, { color: ink }, fonts.heading ? { fontFamily: fonts.heading } : s.bold]}>{title}</Text>
             <Text style={[s.intro, { color: ink }]}>{intro}</Text>
           </View>
           {children}

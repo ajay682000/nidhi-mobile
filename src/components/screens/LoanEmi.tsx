@@ -31,7 +31,7 @@ export default function LoanEmi() {
   const rows: TableRow[] = [];
   const yearOf: (number | null)[] = [];
   res.years.forEach((y, i) => {
-    rows.push({ key: String(y.year), on: open === i, cells: [`${open === i ? "▾" : "▸"} ${y.year}`, inr(y.principal), inr(y.interest), inr(y.paid), inr(y.bal), `${y.paidPct.toFixed(0)}%`] });
+    rows.push({ key: String(y.year), on: open === i, open: open === i, cells: [`${open === i ? "▾" : "▸"} ${y.year}`, inr(y.principal), inr(y.interest), inr(y.paid), inr(y.bal), `${y.paidPct.toFixed(0)}%`] });
     yearOf.push(i);
     if (open !== i) return;
     for (const m of res.months) {
@@ -50,7 +50,7 @@ export default function LoanEmi() {
         </Field>
         <Field label="Loan amount" value={short(s.amt)}>
           <NumberInput money label="Loan amount in rupees" value={s.amt} onChange={(amt) => set({ amt })} />
-          <SliderInput label="Loan amount" min={50000} max={20000000} step={50000} value={s.amt} onChange={(amt) => set({ amt })} />
+          <SliderInput say={inr(s.amt)} label="Loan amount" min={50000} max={20000000} step={50000} value={s.amt} onChange={(amt) => set({ amt })} />
         </Field>
         <Field label="Interest rate" hint="a year">
           <SliderNumber label="Interest rate" numberLabel="Interest rate, percent a year" unit="%" min={5} max={24} numberMax={36} step={0.05} value={s.rate} onChange={(rate) => set({ rate })} />
