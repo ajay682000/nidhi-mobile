@@ -31,6 +31,10 @@ The web repo is expected at `../nidhi`. Set `NIDHI_WEB` if it is somewhere else.
 npm run check      # sync check, tests, type-check and lint
 ```
 
+## Release
+
+`app.json` holds the icon, splash screen and permissions; `eas.json` the build types. Store text and pictures are in `store/`, and the privacy policy is in `PRIVACY.md` (the app shows the same words from `src/content/about.ts`).
+
 ## Structure
 
 ```
@@ -41,6 +45,7 @@ src/
   components/
     ui/                shared inputs, charts, table and screen frame
     <name>/            synced use*.ts hooks
+  content/             About and privacy text
   lib/                 synced maths and the list of calculators
   theme/               colours and the aurora backdrop
 scripts/               sync and answer-recording scripts

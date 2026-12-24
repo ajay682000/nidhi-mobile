@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -61,7 +62,14 @@ export default function Home() {
           </View>
         }
         ListEmptyComponent={<Text style={[s.empty, { color: c.muted }]}>No calculator matches “{q}”. Try “tax”, “loan” or “pension”.</Text>}
-        ListFooterComponent={<Text style={[s.foot, { color: c.muted }]}>Estimates to help you plan, not financial or tax advice. Rules change, so check before you act.</Text>}
+        ListFooterComponent={
+          <View style={s.end}>
+            <Text style={[s.foot, { color: c.muted }]}>Estimates to help you plan, not financial or tax advice. Rules change, so check before you act.</Text>
+            <Link href="/about" asChild>
+              <Pressable accessibilityRole="link" style={s.about}><Text style={[s.aboutText, { color: c.brand }]}>About, sources & privacy</Text></Pressable>
+            </Link>
+          </View>
+        }
       />
     </View>
   );
@@ -82,5 +90,8 @@ const s = StyleSheet.create({
   tabText: { fontSize: 15, fontWeight: "600" },
   live: { marginHorizontal: -4 },
   empty: { paddingHorizontal: 20, paddingVertical: 24, fontSize: 16, lineHeight: 23 },
-  foot: { paddingHorizontal: 20, paddingTop: 12, fontSize: 13, lineHeight: 19 },
+  end: { paddingHorizontal: 20, paddingTop: 12, gap: 4 },
+  about: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
+  aboutText: { fontSize: 15, fontWeight: "700" },
+  foot: { fontSize: 13, lineHeight: 19 },
 });
