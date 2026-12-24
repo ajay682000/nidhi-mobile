@@ -5,15 +5,15 @@ import { useColors } from "@/theme/colors";
 import { useCalcTheme } from "@/theme/palette";
 import { Hint } from "./layout";
 
-type PickProps = { count: number; picked: number | null; onPick: (i: number) => void; label: string; tip: string };
+type PickProps = { count: number; picked: number | null; onPick: (i: number) => void; label: string; tip: string; height?: number };
 
 /** Tap or drag across a chart to pick a year. Screen readers can swipe up and down instead. */
-function PickArea({ count, picked, onPick, label, tip, children }: PickProps & { children: ReactNode }) {
+function PickArea({ count, picked, onPick, label, tip, height = 200, children }: PickProps & { children: ReactNode }) {
   const [width, setWidth] = useState(0);
   const pick = (i: number) => { const n = Math.max(0, Math.min(count - 1, i)); if (n !== picked) onPick(n); };
   const touch = (e: GestureResponderEvent) => { if (width) pick(Math.floor((e.nativeEvent.locationX / width) * count)); };
   return (
-    <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={s.area}
+    <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={[s.area, { height }]}
       accessible accessibilityRole="adjustable" accessibilityLabel={label} accessibilityValue={{ text: tip }}
       accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
       onAccessibilityAction={(e) => pick(picked === null ? 0 : picked + (e.nativeEvent.actionName === "increment" ? 1 : -1))}
@@ -119,7 +119,7 @@ export function SplitBar({ pct, label }: { pct: number; label: string }) {
 }
 
 const s = StyleSheet.create({
-  area: { height: 200, width: "100%" },
+  area: { width: "100%" },
   through: { pointerEvents: "none" },
   frame: { gap: 8 },
   axis: { flexDirection: "row", justifyContent: "space-between" },

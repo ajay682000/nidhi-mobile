@@ -1,12 +1,11 @@
 import { Sora_700Bold } from "@expo-google-fonts/sora/700Bold";
 import { useFonts } from "expo-font";
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
 import { AMOUNTS, RETURNS, useSip } from "@/components/sip/useSip";
 import CalcScreen from "@/components/ui/CalcScreen";
 import { AreaChart, Legend } from "@/components/ui/charts";
 import DataTable from "@/components/ui/DataTable";
-import { Chips, NumberInput, ResetButton, SliderInput } from "@/components/ui/inputs";
+import { Chips, NumberInput, ResetButton, SliderNumber } from "@/components/ui/inputs";
 import { Card, Disclosure, Field, Heading, Hint, Notes, Result, Stats } from "@/components/ui/layout";
 import { inr, short } from "@/lib/ppf";
 import type { SipInputs } from "@/lib/sip";
@@ -37,17 +36,11 @@ export default function SipScreen() {
           <Chips options={AMOUNTS.map((v) => ({ value: v, label: short(v) }))} value={s.amt} onChange={(amt) => set({ amt })} />
         </Field>
         <Field label="Expected return" hint="a year">
-          <View style={st.row}>
-            <View style={st.grow}><SliderInput label="Expected return" min={1} max={30} step={0.5} value={s.rate} onChange={(rate) => set({ rate })} /></View>
-            <NumberInput label="Expected return, percent a year" unit="%" width={104} max={50} value={s.rate} onChange={(rate) => set({ rate })} />
-          </View>
+          <SliderNumber label="Expected return" numberLabel="Expected return, percent a year" unit="%" min={1} max={30} numberMax={50} step={0.5} value={s.rate} onChange={(rate) => set({ rate })} />
           <Chips options={RETURNS.map((r) => ({ value: r.v, label: r.label }))} value={s.rate} onChange={(rate) => set({ rate })} />
         </Field>
         <Field label="Time period">
-          <View style={st.row}>
-            <View style={st.grow}><SliderInput label="Time period in years" min={1} max={40} step={1} value={s.years} onChange={(years) => set({ years })} /></View>
-            <NumberInput whole label="Time period in years" unit="yrs" width={104} min={1} max={50} value={s.years} onChange={(years) => set({ years })} />
-          </View>
+          <SliderNumber whole label="Time period in years" unit="yrs" min={1} max={40} numberMin={1} numberMax={50} step={1} value={s.years} onChange={(years) => set({ years })} />
         </Field>
         <Disclosure title="Step-up, lump sum and inflation" startOpen={s.stepUp > 0 || s.lump > 0}>
           <Field label="Increase SIP every year by" hint="step-up">
@@ -93,5 +86,3 @@ export default function SipScreen() {
     </CalcScreen>
   );
 }
-
-const st = StyleSheet.create({ row: { flexDirection: "row", alignItems: "center", gap: 12 }, grow: { flex: 1 } });

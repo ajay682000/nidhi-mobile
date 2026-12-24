@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import LogoMark from "@/components/brand/LogoMark";
+import LiveSip from "@/components/home/LiveSip";
 import ToolCard from "@/components/home/ToolCard";
 import { CATS, TOOLS, type Cat } from "@/lib/tools";
 import { HOME_ACCENT } from "@/theme/accent";
@@ -55,6 +56,7 @@ export default function Home() {
                 );
               })}
             </ScrollView>
+            {cat === "all" && !q.trim() && <View style={s.live}><LiveSip /></View>}
           </View>
         }
         ListEmptyComponent={<Text style={[s.empty, { color: c.muted }]}>No calculator matches “{q}”. Try “tax”, “loan” or “pension”.</Text>}
@@ -77,6 +79,7 @@ const s = StyleSheet.create({
   tabsRow: { gap: 8, paddingHorizontal: 20 },
   tab: { minHeight: 44, justifyContent: "center", paddingHorizontal: 16, borderRadius: 22, borderWidth: 1 },
   tabText: { fontSize: 15, fontWeight: "600" },
+  live: { marginHorizontal: -4 },
   empty: { paddingHorizontal: 20, paddingVertical: 24, fontSize: 16, lineHeight: 23 },
   foot: { paddingHorizontal: 20, paddingTop: 12, fontSize: 13, lineHeight: 19 },
 });

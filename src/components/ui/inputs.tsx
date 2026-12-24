@@ -61,6 +61,18 @@ export function SliderInput({ label, value, min, max, step, onChange }: SliderPr
   );
 }
 
+type SliderNumberProps = SliderProps & { unit: string; numberLabel?: string; numberMin?: number; numberMax?: number; whole?: boolean; onDone?: boolean };
+
+/** A slider for quick changes, with a number box beside it for exact values. The box can allow a wider range. */
+export function SliderNumber({ unit, numberLabel, numberMin, numberMax, whole, onDone, ...slider }: SliderNumberProps) {
+  return (
+    <View style={s.sliderRow}>
+      <View style={s.fill}><SliderInput {...slider} /></View>
+      <NumberInput label={numberLabel ?? slider.label} unit={unit} width={104} min={numberMin} max={numberMax} whole={whole} onDone={onDone} value={slider.value} onChange={slider.onChange} />
+    </View>
+  );
+}
+
 type Option<T> = { value: T; label: string; sub?: string };
 
 export function Chips<T extends string | number>({ options, value, onChange }: { options: Option<T>[]; value: T; onChange: (v: T) => void }) {
@@ -168,6 +180,8 @@ export const s = StyleSheet.create({
   affix: { fontSize: 17 },
   input: { flex: 1, minWidth: 0, fontSize: 18, paddingVertical: 10, outlineWidth: 0 },
   selectText: { fontSize: 17 },
+  fill: { flex: 1 },
+  sliderRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   slider: { width: "100%", height: 40 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chip: { minHeight: 44, minWidth: 52, alignItems: "center", justifyContent: "center", paddingHorizontal: 14, borderRadius: 22, borderWidth: 1 },

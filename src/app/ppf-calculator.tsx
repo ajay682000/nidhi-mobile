@@ -6,7 +6,7 @@ import CalcScreen from "@/components/ui/CalcScreen";
 import { BarChart, Legend, SplitBar } from "@/components/ui/charts";
 import DataTable from "@/components/ui/DataTable";
 import DateInput from "@/components/ui/DateInput";
-import { Button, Chips, NumberInput, ResetButton, Segmented, Select, SliderInput, Toggle } from "@/components/ui/inputs";
+import { Button, Chips, NumberInput, ResetButton, Segmented, Select, SliderNumber, Toggle } from "@/components/ui/inputs";
 import { Card, Field, Heading, Hint, Notes, Result, Stats } from "@/components/ui/layout";
 import { inr, iso, MONTHS, short, type MatMode, type Mode } from "@/lib/ppf";
 import type { Palette } from "@/theme/palette";
@@ -65,10 +65,7 @@ export default function PpfScreen() {
         </Field>
 
         <Field label="Interest rate" hint="a year">
-          <View style={st.row}>
-            <View style={st.grow}><SliderInput label="Interest rate" min={5} max={10} step={0.05} value={s.rate} onChange={setRate} /></View>
-            <NumberInput onDone label="Interest rate, percent a year" unit="%" width={104} value={s.rate} onChange={setRate} />
-          </View>
+          <SliderNumber onDone label="Interest rate" numberLabel="Interest rate, percent a year" unit="%" min={5} max={10} step={0.05} value={s.rate} onChange={setRate} />
         </Field>
         <Field label="Opening date" hint="optional">
           <View style={st.row}>
@@ -81,10 +78,7 @@ export default function PpfScreen() {
         </Field>
         {tenure && (
           <Field label="Tenure" hint="15 years, then 5-year blocks">
-            <View style={st.row}>
-              <View style={st.grow}><SliderInput label="Tenure in years" min={15} max={50} step={5} value={s.yrs} onChange={setYrs} /></View>
-              <NumberInput whole onDone label="Tenure in years" unit="yrs" width={104} value={s.yrs} onChange={setYrs} />
-            </View>
+            <SliderNumber whole onDone label="Tenure in years" unit="yrs" min={15} max={50} step={5} value={s.yrs} onChange={setYrs} />
           </Field>
         )}
         <Field label="Maturity date">
@@ -128,6 +122,5 @@ export default function PpfScreen() {
 
 const st = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 10 },
-  grow: { flex: 1 },
   extra: { gap: 10 },
 });

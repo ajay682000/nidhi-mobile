@@ -48,7 +48,7 @@ export function Result({ label, value, sub, children }: { label: string; value: 
   );
 }
 
-export type Stat = { label: string; value: string; strong?: boolean };
+export type Stat = { label: string; value: string; strong?: boolean; tone?: "bad" | "good" };
 
 export function Stats({ items }: { items: Stat[] }) {
   const c = useColors();
@@ -73,7 +73,7 @@ export function Lines({ items }: { items: Stat[] }) {
       {items.map((x, i) => (
         <View key={x.label} accessible style={[s.line, i > 0 && { borderTopWidth: 1, borderTopColor: c.rule }]}>
           <Text style={[s.lineText, { color: x.strong ? c.text : c.muted }, x.strong && s.bold]}>{x.label}</Text>
-          <Text style={[s.lineText, s.lineValue, { color: c.text }, x.strong && s.lineStrong, fonts.figures ? { fontFamily: fonts.figures } : s.bold]}>{x.value}</Text>
+          <Text style={[s.lineText, s.lineValue, { color: x.tone ? c[x.tone] : c.text }, x.strong && s.lineStrong, fonts.figures ? { fontFamily: fonts.figures } : s.bold]}>{x.value}</Text>
         </View>
       ))}
     </View>
@@ -91,6 +91,17 @@ export function Notes({ items, small }: { items: [lead: string, text: string][];
       ))}
       <Text style={[s.small, { color: c.muted }]}>{small}</Text>
     </Card>
+  );
+}
+
+/** A heads-up that depends on the inputs, such as likely TDS. */
+export function Notice({ children }: { children: ReactNode }) {
+  const c = useColors();
+  const { palette } = useCalcTheme();
+  return (
+    <View style={[s.notice, { backgroundColor: c.card, borderColor: c.rule, borderLeftColor: palette.accent }]}>
+      <Text accessibilityLiveRegion="polite" style={[s.noticeText, { color: c.text }]}>{children}</Text>
+    </View>
   );
 }
 
@@ -130,6 +141,8 @@ const s = StyleSheet.create({
   lineStrong: { fontSize: 19 },
   note: { fontSize: 16, lineHeight: 24, marginTop: -4 },
   small: { fontSize: 13, lineHeight: 19 },
+  notice: { borderRadius: 16, borderCurve: "continuous", borderWidth: 1, borderLeftWidth: 4, padding: 16 },
+  noticeText: { fontSize: 15, lineHeight: 22 },
   disclosure: { borderWidth: 1, borderRadius: 16, borderCurve: "continuous" },
   summary: { flexDirection: "row", alignItems: "center", minHeight: 48, paddingHorizontal: 14, gap: 10 },
   inner: { gap: 18, padding: 14, paddingTop: 4 },
