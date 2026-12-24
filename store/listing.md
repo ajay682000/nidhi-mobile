@@ -104,7 +104,7 @@ The first version of Nidhi: 23 money calculators for India.
 | Sign-in needed for review | No |
 | Target age | 18 and over |
 | Uses encryption (Apple) | No (already set in `app.json`) |
-| Privacy policy link | Not published yet: the text is in `PRIVACY.md` |
+| Privacy policy link | https://nidhicalculator.vercel.app/privacy (page is in the web repo) |
 
 ## Pictures
 

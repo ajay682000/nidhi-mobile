@@ -1,4 +1,5 @@
-// Words for the About screen. PRIVACY.md and store/listing.md must say the same (tests/about.test.ts checks).
+// Words for the About screen. PRIVACY.md, store/listing.md and the website's
+// src/app/privacy/page.tsx must say the same (tests/about.test.ts checks).
 
 export const NOT_GOVERNMENT = "Nidhi is an independent app. It isn't made by, linked to or approved by any government body, bank or tax authority, and it can't open accounts, file returns or make payments.";
 
