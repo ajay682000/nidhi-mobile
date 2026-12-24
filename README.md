@@ -1,56 +1,49 @@
-# Welcome to your Expo app 👋
+# Nidhi mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The Android and iOS app for [Nidhi](https://github.com/ajay682000/nidhi), money calculators for India. Built with React Native and Expo, in the web app's Modern theme.
 
-## Get started
+**Status:** the foundation is in place: the home screen, theme, and all 23 calculators' maths and saved inputs. The calculator screens are next.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npm start          # then open it on a phone, or press w for a browser preview
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+You need [Node.js](https://nodejs.org) 24 (22.13 or later also works, but 23 doesn't).
 
-### Other setup steps
+## Shared code
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+The web repo owns the maths, rates and tax rules. `src/lib` and `src/components/*/use*.ts` are copies: **don't edit them here.** Change them on the web, then:
 
-## Learn more
+```bash
+npm run sync       # copy the shared files and record the website's answers
+npm test           # check this app gives the same answers
+npm run sync:check # has the web repo changed since the last sync?
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+The web repo is expected at `../nidhi`. Set `NIDHI_WEB` if it is somewhere else.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Checks
 
-## Join the community
+```bash
+npm run check      # sync check, tests, type-check and lint
+```
 
-Join our community of developers creating universal apps.
+## Structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+src/
+  app/                 screens (Expo Router)
+    [calculator].tsx   stands in for calculators without a screen yet
+  components/          home cards, logo, and the synced use*.ts hooks
+  lib/                 synced maths and the list of calculators
+  theme/               colours and the aurora backdrop
+scripts/               sync and answer-recording scripts
+tests/                 parity tests against the website
+```
+
+## License
+
+[MIT](LICENSE)
