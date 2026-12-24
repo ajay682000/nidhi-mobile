@@ -121,11 +121,11 @@ export function SplitBar({ pct, otherPct, label }: { pct: number; otherPct?: num
   );
 }
 
-/** Amounts side by side as bars, with yours picked out. */
-export function Compare({ items }: { items: { label: string; value: number; text: string; mine?: boolean }[] }) {
+/** Amounts side by side as bars. `mine` picks one out in bold; `mark` puts a target line on the bar. */
+export function Compare({ items }: { items: { label: string; value: number; text: string; mine?: boolean; color?: string; mark?: number; note?: string; bad?: boolean }[] }) {
   const c = useColors();
   const { palette } = useCalcTheme();
-  const top = Math.max(1, ...items.map((x) => x.value));
+  const top = Math.max(1, ...items.map((x) => Math.max(x.value, x.mark ?? 0)));
   return (
     <View style={s.compare}>
       {items.map((x) => (
@@ -135,8 +135,10 @@ export function Compare({ items }: { items: { label: string; value: number; text
             <Text style={[s.compareText, s.mine, { color: c.text }]}>{x.text}</Text>
           </View>
           <View style={[s.track, { backgroundColor: c.rule }]}>
-            <View style={[s.fill, { width: `${(x.value / top) * 100}%`, backgroundColor: x.mine ? palette.main : palette.other }]} />
+            <View style={[s.fill, { width: `${(Math.max(0, x.value) / top) * 100}%`, backgroundColor: x.color ?? (x.mine ? palette.main : palette.other) }]} />
+            {x.mark !== undefined && <View style={[s.mark, { left: `${Math.min(99, (x.mark / top) * 100)}%`, backgroundColor: c.text }]} />}
           </View>
+          {x.note && <Hint bad={x.bad}>{x.note}</Hint>}
         </View>
       ))}
     </View>
@@ -163,5 +165,6 @@ const s = StyleSheet.create({
   mine: { fontWeight: "700" },
   track: { height: 12, borderRadius: 6, overflow: "hidden" },
   fill: { height: "100%", borderRadius: 6 },
+  mark: { position: "absolute", top: 0, bottom: 0, width: 3 },
   split: { height: 14, borderRadius: 7, overflow: "hidden", flexDirection: "row" },
 });

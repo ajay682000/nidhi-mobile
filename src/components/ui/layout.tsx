@@ -81,7 +81,7 @@ export function Lines({ items }: { items: Stat[] }) {
 }
 
 /** "Good to know": bold lead-ins with a line of detail each, then the small print. */
-export function Notes({ items, small }: { items: [lead: string, text: string][]; small: string }) {
+export function Notes({ items, small }: { items: [lead: string, text: string][]; small?: string }) {
   const c = useColors();
   return (
     <Card>
@@ -89,7 +89,7 @@ export function Notes({ items, small }: { items: [lead: string, text: string][];
       {items.map(([lead, text]) => (
         <Text key={lead} style={[s.note, { color: c.text }]}><Text style={s.bold}>{lead}</Text> {text}</Text>
       ))}
-      <Text style={[s.small, { color: c.muted }]}>{small}</Text>
+      {small ? <Text style={[s.small, { color: c.muted }]}>{small}</Text> : null}
     </Card>
   );
 }
