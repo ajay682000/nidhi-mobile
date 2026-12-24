@@ -1,7 +1,8 @@
-import { Redirect, router, useLocalSearchParams } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Redirect, useLocalSearchParams } from "expo-router";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { TOOLS } from "@/lib/tools";
+import TopBar from "@/components/nav/TopBar";
 import Aurora from "@/theme/Aurora";
 import { useColors } from "@/theme/colors";
 
@@ -19,11 +20,8 @@ export default function CalculatorPlaceholder() {
   return (
     <View style={s.screen}>
       <Aurora accent={tool} />
-      <ScrollView contentContainerStyle={[s.content, { paddingTop: inset.top + 8, paddingBottom: inset.bottom + 24 }]}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Back to all calculators" style={s.back}
-          onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}>
-          <Text style={[s.backText, { color: c.text }]}>← Nidhi</Text>
-        </Pressable>
+      <TopBar />
+      <ScrollView contentContainerStyle={[s.content, { paddingTop: 4, paddingBottom: inset.bottom + 24 }]}>
         <View style={[s.hero, { backgroundColor: tool.bg }]}>
           <Text style={[s.h1, { color: tool.fg }]} accessibilityRole="header">{tool.title} calculator</Text>
           <Text style={[s.blurb, { color: tool.fg }]}>{tool.blurb}</Text>
@@ -40,8 +38,6 @@ export default function CalculatorPlaceholder() {
 const s = StyleSheet.create({
   screen: { flex: 1 },
   content: { width: "100%", maxWidth: 720, alignSelf: "center", paddingHorizontal: 16, gap: 14 },
-  back: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 4 },
-  backText: { fontSize: 16, fontWeight: "700" },
   hero: { borderRadius: 28, borderCurve: "continuous", padding: 24, gap: 10 },
   h1: { fontSize: 32, lineHeight: 37, fontWeight: "800", letterSpacing: -1 },
   blurb: { fontSize: 16, lineHeight: 23 },

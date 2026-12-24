@@ -43,6 +43,7 @@ src/
     [calculator].tsx   stands in for a calculator the website adds before it has a screen here
     <name>-calculator.tsx  one screen per finished calculator
   components/
+    nav/               top bar and the slide-in calculators menu
     ui/                shared inputs, charts, table and screen frame
     <name>/            synced use*.ts hooks
   content/             About and privacy text

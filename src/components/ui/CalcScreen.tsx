@@ -1,9 +1,9 @@
-import { router } from "expo-router";
 import type { ReactNode } from "react";
-import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, StyleSheet, Text, View } from "react-native";
 import { KeyboardAwareScrollView, KeyboardToolbar } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { TOOLS } from "@/lib/tools";
+import TopBar from "@/components/nav/TopBar";
 import Aurora from "@/theme/Aurora";
 import { useColors } from "@/theme/colors";
 import { CalcContext, type Fonts, type Palette } from "@/theme/palette";
@@ -25,13 +25,10 @@ export default function CalcScreen({ href, title, intro, palettes, fonts = {}, c
     <CalcContext.Provider value={{ palette, fonts }}>
       <View style={s.screen}>
         <Aurora accent={tool} />
+        <TopBar />
         {/* keeps the field being typed in above the keyboard (and above the iOS toolbar) */}
         <KeyboardAwareScrollView style={s.screen} bottomOffset={IOS ? 76 : 28} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
-          contentContainerStyle={[s.content, { paddingTop: inset.top + 4, paddingBottom: inset.bottom + 32 }]}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Back to all calculators" style={s.back}
-            onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}>
-            <Text style={[s.backText, { color: c.text }]}>← Nidhi</Text>
-          </Pressable>
+          contentContainerStyle={[s.content, { paddingTop: 4, paddingBottom: inset.bottom + 32 }]}>
           <View style={[s.hero, palette.hero ? { backgroundColor: palette.hero.bg, borderColor: "transparent" } : { backgroundColor: c.card, borderColor: c.rule }]}>
             <Text accessibilityRole="header" maxFontSizeMultiplier={TITLE_MAX} style={[s.h1, { color: ink }, fonts.heading ? { fontFamily: fonts.heading } : s.bold]}>{title}</Text>
             <Text style={[s.intro, { color: ink }]}>{intro}</Text>
@@ -48,8 +45,6 @@ export default function CalcScreen({ href, title, intro, palettes, fonts = {}, c
 const s = StyleSheet.create({
   screen: { flex: 1 },
   content: { width: "100%", maxWidth: 720, alignSelf: "center", paddingHorizontal: 16, gap: 16 },
-  back: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start", paddingHorizontal: 4, marginBottom: -8 },
-  backText: { fontSize: 16, fontWeight: "700" },
   hero: { borderRadius: 28, borderCurve: "continuous", borderWidth: 1, padding: 24, gap: 10 },
   h1: { fontSize: 34, lineHeight: 41, letterSpacing: -0.8 },
   bold: { fontWeight: "800" },

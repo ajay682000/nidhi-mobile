@@ -6,6 +6,7 @@ import { reloadAppAsync } from "expo";
 import { useEffect } from "react";
 import { AppState } from "react-native";
 import { KeyboardProvider } from "react-native-keyboard-controller";
+import { MenuProvider } from "@/components/nav/Menu";
 import { useColors } from "@/theme/colors";
 
 const openedOn = new Date().toDateString();
@@ -27,7 +28,9 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={{ ...base, colors: { ...base.colors, background: c.background, text: c.text, primary: c.brand } }}>
       <KeyboardProvider>
-        <Stack screenOptions={{ headerShown: false }} />
+        <MenuProvider>
+          <Stack screenOptions={{ headerShown: false }} />
+        </MenuProvider>
       </KeyboardProvider>
       <StatusBar style="auto" />
     </ThemeProvider>

@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import LogoMark from "@/components/brand/LogoMark";
 import LiveSip from "@/components/home/LiveSip";
 import ToolCard from "@/components/home/ToolCard";
+import { MenuButton } from "@/components/nav/TopBar";
 import { CATS, TOOLS, type Cat } from "@/lib/tools";
 import { HOME_ACCENT } from "@/theme/accent";
 import Aurora from "@/theme/Aurora";
@@ -39,6 +40,7 @@ export default function Home() {
             <View style={s.brand}>
               <LogoMark size={30} color={c.brand} knock={c.onBrand} />
               <Text style={[s.brandName, { color: c.text }]}>Nidhi</Text>
+              <MenuButton />
             </View>
             <Text maxFontSizeMultiplier={BIG_MAX} style={[s.h1, { color: c.text }]} accessibilityRole="header">Know your numbers before you sign.</Text>
             <Text style={[s.lede, { color: c.muted }]}>
@@ -80,7 +82,7 @@ const s = StyleSheet.create({
   content: { width: "100%", maxWidth: 720, alignSelf: "center" },
   head: { paddingHorizontal: 20, paddingBottom: 16, gap: 14 },
   brand: { flexDirection: "row", alignItems: "center", gap: 10 },
-  brandName: { fontSize: 20, fontWeight: "800", letterSpacing: -0.4 },
+  brandName: { flex: 1, fontSize: 20, fontWeight: "800", letterSpacing: -0.4 },
   h1: { fontSize: 38, lineHeight: 42, fontWeight: "800", letterSpacing: -1.4, marginTop: 16 },
   lede: { fontSize: 16, lineHeight: 23 },
   search: { minHeight: 50, borderRadius: 16, borderCurve: "continuous", borderWidth: 1, paddingHorizontal: 16, fontSize: 16, marginTop: 6 },
